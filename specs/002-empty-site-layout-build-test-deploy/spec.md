@@ -2,13 +2,10 @@
 id: 002
 title: "Empty site: layout, build, test, deploy"
 type: feature
-status: in-progress
+status: done
 phase: 0
 depends_on: ["001"]
-refs:
-  - "PLAN.md Phase 0 Foundations: Repository layout, build, test command, and deploy of an empty site. · NFR-WEB"
-  - "NFR-WEB-01"
-  - "NFR-WEB-02"
+refs: ["PLAN.md Phase 0 Foundations: Repository layout, build, test command, and deploy of an empty site. · NFR-WEB", "NFR-WEB-01", "NFR-WEB-02"]
 updated: 2026-11-26
 ---
 
@@ -92,3 +89,4 @@ The owner wants to check a change and get it online with one push, so that every
 - 2026-11-26 Implementing (plan approved by Joao Pina, by running /jsdd:implement 002).
 - 2026-11-26 Verification round 1 found gaps; fixes approved, see verify-report.md.
 - 2026-11-26 Amendment A1 planned: gaps G1 to G3 recorded as Deviations; no new tasks.
+- 2026-11-26 Verification round 2 converged; closed. NFR-WEB-01 and NFR-WEB-02 merged into docs/capabilities/nfr-web.md.

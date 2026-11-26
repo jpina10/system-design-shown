@@ -1,9 +1,9 @@
 # 002 · Verify report: Empty site: layout, build, test, deploy
 
-**Round:** 1 · **Date:** 2026-11-26 · **Git range:** 119f5dd..030ccf2 (the `[002]` commits on `main`)
-**Outcome:** gaps found
-**Decision:** approved (Joao Pina, 2026-11-26)
-**Planned as:** A1 in plan.md
+**Round:** 2 · **Date:** 2026-11-26 · **Git range:** 119f5dd..4348345 (the `[002]` commits on `main`)
+**Outcome:** converged
+**Decision:** none needed
+**Planned as:** round 1's gaps: A1 in plan.md
 
 ## Acceptance criteria
 
@@ -39,12 +39,20 @@ None changes what a reader or the owner sees; no action proposed.
 
 ## Plan drift
 
+Round 2: every drift below is now recorded in plan.md Deviations (A1). The code is unchanged since round 1, and the full suite's pass at 030ccf2 still holds (`jsdd suite 002 --check`).
+
+Round 1 found:
+
+
 - T4: the plan says `localhost`; the code uses `127.0.0.1` (`playwright.config.ts:12,21`, `serve-static.sh:10`).
 - T9: the plan says the temporary change is to `tests/e2e/home.spec.ts`; 1dcccb2 changed the page line in `src/pages/index.astro` instead, so a wrongful deploy would be visible. Noted in T9's check line, not in Deviations.
 - Article 3 row: T8 has a record-keeping commit (f87a1ee) where the plan says "no new commit"; T9 has three commits (break, revert, evidence) where it says two.
 - Article 6 row: `@types/react` 19.3.3 and `@types/react-dom` 19.3.0 are not in the version list.
 
 ## Proposed actions
+
+Round 2: none. Round 1's actions, all planned as A1:
+
 
 - **G1** record a Deviation in plan.md: T4 uses `127.0.0.1` instead of `localhost`; T9 broke the page line rather than the test, so a wrongful deploy would be visible. Approved (Joao Pina).
 - **G2** record a Deviation in plan.md: the T8 record-keeping commit and T9's third (evidence) commit, which article 3's stated exceptions did not foresee. Approved (Joao Pina).
@@ -55,3 +63,4 @@ None changes what a reader or the owner sees; no action proposed.
 | Round | Date | Outcome | Decision |
 | --- | --- | --- | --- |
 | 1 | 2026-11-26 | gaps found | approved (Joao Pina, 2026-11-26) |
+| 2 | 2026-11-26 | converged | none needed |

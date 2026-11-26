@@ -5,9 +5,7 @@ type: spike
 status: done
 phase: 0
 depends_on: []
-refs:
-  - "BACKLOG.md Spikes: Stack and diagram rendering"
-  - "PLAN.md Phase 0: Stack and diagram rendering"
+refs: ["BACKLOG.md Spikes: Stack and diagram rendering", "PLAN.md Phase 0: Stack and diagram rendering"]
 updated: 2026-11-26
 ---
 

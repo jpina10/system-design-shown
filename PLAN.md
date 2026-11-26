@@ -24,7 +24,7 @@ Each is a spike spec run with `/jsdd:spike`; their goal questions are in `BACKLO
 
 Each item becomes a feature spec (`/jsdd:specify`), split if it takes more than a few days.
 
-- [ ] Repository layout, build, test command, and deploy of an empty site. · NFR-WEB
+- [x] Repository layout, build, test command, and deploy of an empty site. · NFR-WEB ([spec 002](specs/002-empty-site-layout-build-test-deploy/spec.md))
 - [ ] A technology page template that enforces why-before-how, an interactive view, and plain language. · NFR-CLR
 
 ### Exit criteria
