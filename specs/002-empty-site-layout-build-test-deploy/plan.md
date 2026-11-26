@@ -93,5 +93,25 @@ No blocking findings. All 11 should-fix and note findings were applied: runners 
 | --- | --- | --- |
 | T2 | `build.inlineStylesheets: 'never'` in `astro.config.mjs` | Astro inlines small stylesheets by default, so the build emitted no CSS file and the base-path stylesheet check (R6, AC-5) had nothing to load |
 | T8 | Also allowed `main` in Settings → Environments → github-pages | GitHub had created the environment allowing only `master`, so the first deploy was rejected; no code change |
+| A1/G1: T4 | Test server and baseURL use `127.0.0.1`, not `localhost` | Chosen while writing T4: the test server binds to loopback only (`--bind 127.0.0.1`), so the tests use the same address |
+| A1/G1: T9 | The temporary break changed the page line in `src/pages/index.astro`, not `tests/e2e/home.spec.ts` | A wrongful deploy would then be visible on the live site, a stronger proof of R5 |
+| A1/G2: article 3 | T8 has a record-keeping commit (f87a1ee); T9 has three commits: break, revert, evidence (030ccf2) | Manual checks are ticked by `jsdd done`, which edits tasks.md, and that edit is committed with the task |
+| A1/G3: T2 | Dev dependencies `@types/react` 19.3.3 and `@types/react-dom` 19.3.0 added | Types for the React integration in TypeScript; no runtime behavior |
 
 ## Amendments
+
+### A1 · Verify round 1 (2026-11-26)
+
+Source: verify-report.md round 1, approved by Joao Pina, 2026-11-26.
+
+| Gap | Action | Became |
+| --- | --- | --- |
+| G1 | Record a Deviation | Deviations rows A1/G1: T4 and A1/G1: T9 |
+| G2 | Record a Deviation | Deviations row A1/G2: article 3 |
+| G3 | Record a Deviation (option a) | Deviations row A1/G3: T2 |
+
+#### Decisions
+
+| # | Decision | Alternatives | Why |
+| --- | --- | --- | --- |
+| A1-1 | G3: record the `@types/*` dev dependencies as a Deviation | (b) remove them | Joao Pina chose (a): installed, harmless, the record should match the code |

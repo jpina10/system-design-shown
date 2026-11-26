@@ -2,7 +2,7 @@
 id: 002
 title: "Empty site: layout, build, test, deploy"
 type: feature
-status: approved
+status: in-progress
 phase: 0
 depends_on: ["001"]
 refs:
@@ -91,3 +91,4 @@ The owner wants to check a change and get it online with one push, so that every
 - 2026-11-26 Planned: plan.md and tasks.md (9 tasks); sdd-reviewer found nothing blocking, all findings applied.
 - 2026-11-26 Implementing (plan approved by Joao Pina, by running /jsdd:implement 002).
 - 2026-11-26 Verification round 1 found gaps; fixes approved, see verify-report.md.
+- 2026-11-26 Amendment A1 planned: gaps G1 to G3 recorded as Deviations; no new tasks.

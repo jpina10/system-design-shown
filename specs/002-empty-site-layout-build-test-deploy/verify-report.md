@@ -3,7 +3,7 @@
 **Round:** 1 · **Date:** 2026-11-26 · **Git range:** 119f5dd..030ccf2 (the `[002]` commits on `main`)
 **Outcome:** gaps found
 **Decision:** approved (Joao Pina, 2026-11-26)
-**Planned as:**
+**Planned as:** A1 in plan.md
 
 ## Acceptance criteria
 
