@@ -89,4 +89,8 @@ No blocking findings. All 11 should-fix and note findings were applied: runners 
 
 ## Deviations
 
+| Task | Change | Why |
+| --- | --- | --- |
+| T2 | `build.inlineStylesheets: 'never'` in `astro.config.mjs` | Astro inlines small stylesheets by default, so the build emitted no CSS file and the base-path stylesheet check (R6, AC-5) had nothing to load |
+
 ## Amendments

@@ -2,12 +2,12 @@
 
 ## Tasks
 
-- [ ] **T1** Start the git repository → AC-5
+- [x] **T1** Start the git repository → AC-5
   - files: `.gitignore` (add `node_modules/`, `dist/`, `.serve/`, `.astro/`, `test-results/`, `playwright-report/`)
   - check: `git rev-parse --verify HEAD`
   - notes: `git init -b main`; first commit `[meta] Initialise SDD kit` with the kit files and spike 001; then `.gitignore` as `[002] T1 Start the git repository`.
 
-- [ ] **T2** Scaffold the Astro project and the home page → AC-1, AC-2
+- [x] **T2** Scaffold the Astro project and the home page → AC-1, AC-2
   - files: `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `src/pages/index.astro`, `src/styles/base.css`, `public/favicon.svg`
   - check: `npm run build`
   - notes: astro 7.4.13, @astrojs/react 7.1.9, @astrojs/mdx 8.1.6, react and react-dom 19.3.1; `base: '/system-design-shown/'`; `site: process.env.SITE_URL`; `engines.node >= 22.23.4`. The page imports `base.css` and links the icon as `${import.meta.env.BASE_URL}favicon.svg` (DEC-09); no root-relative paths from the scaffold.
