@@ -12,7 +12,7 @@
   - check: `npm run build`
   - notes: astro 7.4.13, @astrojs/react 7.1.9, @astrojs/mdx 8.1.6, react and react-dom 19.3.1; `base: '/system-design-shown/'`; `site: process.env.SITE_URL`; `engines.node >= 22.23.4`. The page imports `base.css` and links the icon as `${import.meta.env.BASE_URL}favicon.svg` (DEC-09); no root-relative paths from the scaffold.
 
-- [ ] **T3** Test that the build output is static files only → AC-1
+- [x] **T3** Test that the build output is static files only → AC-1
   - files: `vitest.config.ts`, `tests/static-output.test.ts`
   - check: `npx vitest run`
   - notes: vitest 5.1.2; `include: ['tests/*.test.ts']` so `tests/e2e/` is never picked up. Allowed extensions html, css, js, mjs, map, json, txt, xml, svg, png, jpg, jpeg, gif, webp, avif, ico, woff, woff2; `dist/index.html` and at least one `.css` file must exist. Needs a built `dist/`.
