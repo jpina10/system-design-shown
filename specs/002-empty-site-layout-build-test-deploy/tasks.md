@@ -17,7 +17,7 @@
   - check: `npx vitest run`
   - notes: vitest 5.1.2; `include: ['tests/*.test.ts']` so `tests/e2e/` is never picked up. Allowed extensions html, css, js, mjs, map, json, txt, xml, svg, png, jpg, jpeg, gif, webp, avif, ico, woff, woff2; `dist/index.html` and at least one `.css` file must exist. Needs a built `dist/`.
 
-- [ ] **T4** Browser test of the home page in three browsers → AC-2
+- [x] **T4** Browser test of the home page in three browsers → AC-2
   - files: `playwright.config.ts`, `scripts/serve-static.sh`, `tests/e2e/home.spec.ts`
   - check: `npx playwright test`
   - notes: @playwright/test 1.65.1; run `npx playwright install` once locally; needs a built `dist/`. `testDir: 'tests/e2e'`; projects chromium, firefox, webkit; webServer runs `scripts/serve-static.sh` on port 4321, which clears `.serve/` before copying `dist/` to `.serve/system-design-shown/`; baseURL `http://localhost:4321/system-design-shown/`. Expected title from `EXPECT_TITLE` (default "System Design, Shown"). Fail on any response >= 400 or failed request (D5); assert the icon and stylesheet responses are 200; no "sign in", "log in", or "create account" text; no `form` or `input[type=password]`.
