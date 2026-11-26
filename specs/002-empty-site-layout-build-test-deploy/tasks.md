@@ -22,7 +22,7 @@
   - check: `npx playwright test`
   - notes: @playwright/test 1.65.1; run `npx playwright install` once locally; needs a built `dist/`. `testDir: 'tests/e2e'`; projects chromium, firefox, webkit; webServer runs `scripts/serve-static.sh` on port 4321, which clears `.serve/` before copying `dist/` to `.serve/system-design-shown/`; baseURL `http://localhost:4321/system-design-shown/`. Expected title from `EXPECT_TITLE` (default "System Design, Shown"). Fail on any response >= 400 or failed request (D5); assert the icon and stylesheet responses are 200; no "sign in", "log in", or "create account" text; no `form` or `input[type=password]`.
 
-- [ ] **T5** Wire `npm test` → AC-3
+- [x] **T5** Wire `npm test` → AC-3
   - files: `package.json` (`test` script)
   - check: `npm test`
   - notes: `test` = `astro build && vitest run && playwright test`.
