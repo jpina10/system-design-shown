@@ -51,9 +51,9 @@
 
 | Acceptance criterion | Result | Evidence (test, command output, manual check) |
 | --- | --- | --- |
-| AC-1 | | |
-| AC-2 | | |
-| AC-3 | | |
-| AC-4 | | |
-| AC-5 | | |
-| AC-6 | | |
+| AC-1 | pass | `tests/static-output.test.ts`: 4/4 pass (dist exists, index.html, a .css file, only static file types); `home.spec.ts` loads the page from `python3 -m http.server` serving `dist/` under `/system-design-shown/` (jsdd suite, commit 030ccf2) |
+| AC-2 | pass | `tests/e2e/home.spec.ts` passes in chromium, firefox, webkit: heading "System Design, Shown", the line visible, no sign-in/log-in/create-account text, no form or password input (jsdd suite, commit 030ccf2) |
+| AC-3 | pass | `npm test` exit 0: `astro build`, Vitest 4 passed, Playwright 3 passed (chromium, firefox, webkit); `suite-result.txt` result=pass at 030ccf2 |
+| AC-4 | pass | `bash scripts/check-test-fails.sh`: "OK: npm test exited 1 and named home.spec.ts" (2026-11-26) |
+| AC-5 | pass | manual (T8): run 45880752345 attempt 2 green; https://jpina10.github.io/system-design-shown/ 200 with the name and line, stylesheet 200, icon 200, no console errors or failed requests (Claude, owner's GitHub setup, 2026-11-26) |
+| AC-6 | pass | manual (T9): run 45881640825 for 1dcccb2 failed at `npm test`, upload and deploy skipped, live page unchanged; revert 9a650c3, run 45882427774 green (Claude, with owner's go-ahead, 2026-11-26) |
