@@ -42,9 +42,10 @@
   - check: manual: the owner creates `system-design-shown` on GitHub, sets Settings → Pages → Source to "GitHub Actions", adds the remote and pushes `main`; the workflow passes, `https://<owner>.github.io/system-design-shown/` shows the home page, and the network panel shows the stylesheet and icon loaded and no failed requests.
   - checked: Owner created jpina10/system-design-shown, set Pages source to GitHub Actions, allowed main in the github-pages environment; run 45880752345 attempt 2 succeeded. Claude checked https://jpina10.github.io/system-design-shown/ on 2026-11-26: page 200 with the title and line, stylesheet 200 (text/css), icon 200 (image/svg+xml), no root-relative links, no console errors, no failed requests. (2026-11-26)
 
-- [ ] **T9** Confirm a failing push does not publish → AC-6
+- [x] **T9** Confirm a failing push does not publish → AC-6
   - files: `tests/e2e/home.spec.ts` (temporary change, reverted)
   - check: manual: the owner pushes a commit to `main` that breaks the e2e test; the workflow fails at `npm test`, the deploy job does not run, and the public URL still shows the previous version; then the commit is reverted and the next run passes.
+  - checked: Claude, with the owner's go-ahead, 2026-11-26: pushed 1dcccb2 changing the page line so the e2e test fails (a page change rather than a test change, so a wrongful deploy would be visible). Run 45881640825 failed at 'npm test'; 'Build and upload the site' and the deploy job were skipped; the live page still showed the original line. Reverted in 9a650c3; run 45882427774 succeeded; live page shows the original line. (2026-11-26)
 
 ## Evidence
 
