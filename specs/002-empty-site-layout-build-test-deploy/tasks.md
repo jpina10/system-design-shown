@@ -37,9 +37,10 @@
   - check: `bash scripts/check-workflow.sh`
   - notes: push to `main` and `workflow_dispatch`; permissions `contents: read`, `pages: write`, `id-token: write`; concurrency group `pages`. Job `build`: actions/checkout@v7, actions/setup-node@v7 (Node 24, npm cache), `npm ci`, `npx playwright install --with-deps`, `npm test`, then withastro/action@v6 with `node-version: 24` and `SITE_URL: https://${{ github.repository_owner }}.github.io` in that step's env. Job `deploy` needs `build`, environment `github-pages`, actions/deploy-pages@v5. The check script fails until the file has the trigger, `npm test` before `withastro/action`, and `deploy-pages` in a job that needs `build`.
 
-- [ ] **T8** Publish: create the repository, enable Pages, push → AC-5
+- [x] **T8** Publish: create the repository, enable Pages, push → AC-5
   - files: none (GitHub settings, git remote)
   - check: manual: the owner creates `system-design-shown` on GitHub, sets Settings → Pages → Source to "GitHub Actions", adds the remote and pushes `main`; the workflow passes, `https://<owner>.github.io/system-design-shown/` shows the home page, and the network panel shows the stylesheet and icon loaded and no failed requests.
+  - checked: Owner created jpina10/system-design-shown, set Pages source to GitHub Actions, allowed main in the github-pages environment; run 45880752345 attempt 2 succeeded. Claude checked https://jpina10.github.io/system-design-shown/ on 2026-11-26: page 200 with the title and line, stylesheet 200 (text/css), icon 200 (image/svg+xml), no root-relative links, no console errors, no failed requests. (2026-11-26)
 
 - [ ] **T9** Confirm a failing push does not publish → AC-6
   - files: `tests/e2e/home.spec.ts` (temporary change, reverted)

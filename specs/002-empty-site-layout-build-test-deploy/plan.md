@@ -92,5 +92,6 @@ No blocking findings. All 11 should-fix and note findings were applied: runners 
 | Task | Change | Why |
 | --- | --- | --- |
 | T2 | `build.inlineStylesheets: 'never'` in `astro.config.mjs` | Astro inlines small stylesheets by default, so the build emitted no CSS file and the base-path stylesheet check (R6, AC-5) had nothing to load |
+| T8 | Also allowed `main` in Settings → Environments → github-pages | GitHub had created the environment allowing only `master`, so the first deploy was rejected; no code change |
 
 ## Amendments
