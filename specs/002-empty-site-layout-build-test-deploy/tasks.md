@@ -27,7 +27,7 @@
   - check: `npm test`
   - notes: `test` = `astro build && vitest run && playwright test`.
 
-- [ ] **T6** Prove `npm test` fails on a broken check → AC-4
+- [x] **T6** Prove `npm test` fails on a broken check → AC-4
   - files: `scripts/check-test-fails.sh`
   - check: `bash scripts/check-test-fails.sh`
   - notes: runs `EXPECT_TITLE="Not the title" npm test`; passes only if it exits non-zero and the output names `home.spec.ts`.
