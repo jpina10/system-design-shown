@@ -32,7 +32,7 @@
   - check: `bash scripts/check-test-fails.sh`
   - notes: runs `EXPECT_TITLE="Not the title" npm test`; passes only if it exits non-zero and the output names `home.spec.ts`.
 
-- [ ] **T7** Add the GitHub Pages workflow → AC-5, AC-6
+- [x] **T7** Add the GitHub Pages workflow → AC-5, AC-6
   - files: `.github/workflows/deploy.yml`, `scripts/check-workflow.sh`
   - check: `bash scripts/check-workflow.sh`
   - notes: push to `main` and `workflow_dispatch`; permissions `contents: read`, `pages: write`, `id-token: write`; concurrency group `pages`. Job `build`: actions/checkout@v7, actions/setup-node@v7 (Node 24, npm cache), `npm ci`, `npx playwright install --with-deps`, `npm test`, then withastro/action@v6 with `node-version: 24` and `SITE_URL: https://${{ github.repository_owner }}.github.io` in that step's env. Job `deploy` needs `build`, environment `github-pages`, actions/deploy-pages@v5. The check script fails until the file has the trigger, `npm test` before `withastro/action`, and `deploy-pages` in a job that needs `build`.
